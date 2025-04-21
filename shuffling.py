@@ -24,7 +24,7 @@ def shuffle(left_deck, right_deck):
             left_deck = left_deck[take:] # Remove these cards from left_deck
         else: # Right deck
             take = min(random.randint(1,4), len(right_deck))
-            chunk = right_decl[:take]
+            chunk = right_deck[:take]
             right_deck = right_deck[take:]
             
         shuffled_deck.extend(chunk) # Add the selected cards in chunk to shuffled_deck (center)
