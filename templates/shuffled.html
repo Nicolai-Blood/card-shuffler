@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shuffled Deck</title>
+</head>
+<body>
+    <h1>Shuffled Deck</h1>
+
+    <ul>
+        {% for card in deck %}
+            <li>{{ card }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/">🔁 Shuffle Again</a>
+</body>
+</html>
