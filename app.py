@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 from shuffling import shuffle
 import RPi.GPIO as GPIO
+from improved_hw_test.py import run_hardware_cycle
 
 
 app = Flask(__name__)
@@ -22,3 +23,9 @@ def run_shuffle():
     shuffled_deck = shuffle(left_deck, right_deck)
 
     return render_template("shuffled.html", deck=shuffled_deck)
+
+@app.route("/run_hardware")
+def hardware():
+    run_hardware_cycle()  # Run the hardware cycle
+    return "Hardware cycle complete!"
+
