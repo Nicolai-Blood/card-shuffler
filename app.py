@@ -4,7 +4,9 @@ import RPi.GPIO as GPIO
 
 app = Flask(__name__)
 
-
+@app.route("/stop_shuffle", methods=["POST"])
+def stop_the_shuffle()
+    
 
 @app.route("/", methods=["GET"])
 def home():
