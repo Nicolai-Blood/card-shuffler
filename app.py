@@ -1,7 +1,7 @@
 from flask import Flask, render_template, request
 from shuffling import shuffle
 import RPi.GPIO as GPIO
-from improved_hw_test import run_hardware_cycle
+from python_hardware_files.improved_hw_test import run_hardware_cycle
 
 app = Flask(__name__)
 
