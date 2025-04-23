@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 .pdm-python
 pdm.lock
+.idea/
