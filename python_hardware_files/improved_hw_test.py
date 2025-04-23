@@ -126,56 +126,57 @@ def print_timing_info():
     print(f"Estimated cycle time: {total_cycle_time:.1f}ms")
     print(f"Estimated frames per second per camera: {fps_per_camera:.2f}")
     print(f"Estimated total frames per second: {combined_fps:.2f}")
-
-try:
-    # Print timing information at start
-    print_timing_info()
     
-    image_count = 1
-    start_time = time.time()
-    
-    # Perform the sequence for specified number of repetitions
-    for i in range(repetitions):
-        print(f"\nCycle {i+1} of {repetitions}")
+def run_hardware_cycle(repetitions=3):
+    try:
+        # Print timing information at start
+        print_timing_info()
         
-        # Camera A + Servo 1 sequence
-        print("Capturing with camera A...")
-        success_a, _ = take_photo('A', image_count)
-        image_count += 1
-        time.sleep(pause_time)
+        image_count = 1
+        start_time = time.time()
         
-        if success_a:
-            rotate_servo(1)
+        # Perform the sequence for specified number of repetitions
+        for i in range(repetitions):
+            print(f"\nCycle {i+1} of {repetitions}")
+            
+            # Camera A + Servo 1 sequence
+            print("Capturing with camera A...")
+            success_a, _ = take_photo('A', image_count)
+            image_count += 1
             time.sleep(pause_time)
-        else:
-            print("Skipping servo 1 rotation due to camera failure")
-        
-        # Camera C + Servo 2 sequence
-        print("Capturing with camera C...")
-        success_c, _ = take_photo('C', image_count)
-        image_count += 1
-        time.sleep(pause_time)
-        
-        if success_c:
-            rotate_servo(2)
+            
+            if success_a:
+                rotate_servo(1)
+                time.sleep(pause_time)
+            else:
+                print("Skipping servo 1 rotation due to camera failure")
+            
+            # Camera C + Servo 2 sequence
+            print("Capturing with camera C...")
+            success_c, _ = take_photo('C', image_count)
+            image_count += 1
             time.sleep(pause_time)
-        else:
-            print("Skipping servo 2 rotation due to camera failure")
+            
+            if success_c:
+                rotate_servo(2)
+                time.sleep(pause_time)
+            else:
+                print("Skipping servo 2 rotation due to camera failure")
+        
+        # Calculate actual timing
+        elapsed_time = time.time() - start_time
+        actual_fps = (image_count - 1) / elapsed_time
+        print(f"\nTest complete!")
+        print(f"Total images captured: {image_count - 1}")
+        print(f"Total time elapsed: {elapsed_time:.2f} seconds")
+        print(f"Actual frames per second: {actual_fps:.2f}")
     
-    # Calculate actual timing
-    elapsed_time = time.time() - start_time
-    actual_fps = (image_count - 1) / elapsed_time
-    print(f"\nTest complete!")
-    print(f"Total images captured: {image_count - 1}")
-    print(f"Total time elapsed: {elapsed_time:.2f} seconds")
-    print(f"Actual frames per second: {actual_fps:.2f}")
-
-except KeyboardInterrupt:
-    print("\nProgram stopped by user")
-
-finally:
-    # Clean up
-    servo1.stop()
-    servo2.stop()
-    GPIO.cleanup()
-    print("Resources released")
+    except KeyboardInterrupt:
+        print("\nProgram stopped by user")
+    
+    finally:
+        # Clean up
+        servo1.stop()
+        servo2.stop()
+        GPIO.cleanup()
+        print("Resources released")
