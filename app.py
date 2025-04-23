@@ -37,9 +37,9 @@ def hardware():
     run_hardware_cycle()  # Run the hardware cycle
     return "Hardware cycle complete!"
 
-if __name__ == "__main__":
-    try:
-        app.run(host="0.0.0.0", debug=True)
-    finally:
-        GPIO.cleanup()
+# if __name__ == "__main__":
+#     try:
+#         app.run(host="0.0.0.0", debug=True)
+#     finally:
+#         GPIO.cleanup()
 
