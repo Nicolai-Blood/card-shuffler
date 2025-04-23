@@ -5,3 +5,5 @@ __pycache__/
 .pdm-python
 pdm.lock
 .idea/
+.ropeproject/
+.DS_Store

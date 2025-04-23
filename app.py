@@ -1,12 +1,16 @@
 from flask import Flask, render_template, request
 from shuffling import shuffle
-import RPi.GPIO as GPIO
+# import RPi.GPIO as GPIO
 from python_hardware_files.improved_hw_test import run_hardware_cycle
+
 
 app = Flask(__name__)
 
 # Set up GPIO
-GPIO.setmode(GPIO.BCM)
+# GPIO.setmode(GPIO.BCM)
+# Flask commands
+# export FLASK_APP=app.py
+# flask run --host=0.0.0.0
 
 @app.route("/stop_shuffle", methods=["POST"])
 def stop_the_shuffle():
@@ -37,9 +41,9 @@ def hardware():
     run_hardware_cycle()  # Run the hardware cycle
     return "Hardware cycle complete!"
 
-# if __name__ == "__main__":
-#     try:
-#         app.run(host="0.0.0.0", debug=True)
-#     finally:
-#         GPIO.cleanup()
+if __name__ == "__main__":
+    try:
+        app.run(host="0.0.0.0", debug=True)
+    finally:
+        print("All done")
 
