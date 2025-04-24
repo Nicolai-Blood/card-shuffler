@@ -3,7 +3,7 @@ __pycache__/
 *.class
 .venv/
 .pdm-python
-pdm.lock
+# pdm.lock
 .idea/
 .ropeproject/
 .DS_Store
