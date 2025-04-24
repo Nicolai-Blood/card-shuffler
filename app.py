@@ -62,7 +62,7 @@ def hardware():
 
 
 if __name__ == "__main__":
-    try:
+    # try:
         app.run(host="0.0.0.0", debug=True)
-    finally:
-        print("All done")
+    # finally:
+        # GPIO.cleanup()
