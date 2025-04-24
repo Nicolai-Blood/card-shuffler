@@ -5,7 +5,7 @@
 groups = ["default"]
 strategy = ["inherit_metadata"]
 lock_version = "4.5.0"
-content_hash = "sha256:38117a9ac10c306cf9e2cc7eca38dbf1774fa76f0753f0057a2ffa8b9820e5bc"
+content_hash = "sha256:0dd2d91a851bd517c553978597973ec8602e724e31543666b22854330a5a07c8"
 
 [[metadata.targets]]
 requires_python = "==3.9.*"
@@ -127,8 +127,6 @@ files = [
     {file = "MarkupSafe-3.0.2-cp39-cp39-win_amd64.whl", hash = "sha256:6e296a513ca3d94054c2c881cc913116e90fd030ad1c656b3869762b754f5f8a"},
     {file = "markupsafe-3.0.2.tar.gz", hash = "sha256:ee55d3edf80167e48ea11a923c7386f4669df67d7994554387f84e7d8b0a2bf0"},
 ]
-
-
 
 [[package]]
 name = "werkzeug"
