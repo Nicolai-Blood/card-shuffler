@@ -5,7 +5,7 @@
 groups = ["default"]
 strategy = ["inherit_metadata"]
 lock_version = "4.5.0"
-content_hash = "sha256:ff965e1bff255f626444af824282be9b14be765a35d25687bb48d1a69c8b7327"
+content_hash = "sha256:fc376d080a7f4baf793c2c4303e19149ca3e127ad2f14ba4828b1d6bbdb5670e"
 
 [[metadata.targets]]
 requires_python = "==3.9.*"
@@ -211,6 +211,16 @@ files = [
     {file = "pyston_lite_autoload-2.3.5-cp39-cp39-macosx_11_0_arm64.whl", hash = "sha256:24a8c98e9918e2c630150c500b2e2d68a4ed106b4c39b924d6432ccc7865a25d"},
     {file = "pyston_lite_autoload-2.3.5-cp39-cp39-manylinux2014_aarch64.whl", hash = "sha256:2a98de733c03fef9c3951b52f693ad5d6c30d6028e5618b69f973aecc03b9ac6"},
     {file = "pyston_lite_autoload-2.3.5-cp39-cp39-manylinux2014_x86_64.whl", hash = "sha256:887c94a5f5cded66a837dce5d668b3607165f72408e84902269107e9d9a224a9"},
+]
+
+[[package]]
+name = "rpi-gpio"
+version = "0.7.1"
+summary = "A module to control Raspberry Pi GPIO channels"
+groups = ["default"]
+files = [
+    {file = "RPi.GPIO-0.7.1-cp39-cp39-linux_armv6l.whl", hash = "sha256:15311d3b063b71dee738cd26570effc9985a952454d162937c34e08c0fc99902"},
+    {file = "RPi.GPIO-0.7.1.tar.gz", hash = "sha256:cd61c4b03c37b62bba4a5acfea9862749c33c618e0295e7e90aa4713fb373b70"},
 ]
 
 [[package]]

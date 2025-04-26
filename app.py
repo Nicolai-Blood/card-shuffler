@@ -2,8 +2,8 @@ from flask import Flask, render_template
 from shuffling import shuffle
 from python_hardware_files.improved_hw_test import run_hardware_cycle
 import time
+import RPi.GPIO as GPIO
 
-# import RPi.GPIO as GPIO
 # , request
 app = Flask(__name__)
 
