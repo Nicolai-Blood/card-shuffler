@@ -1,9 +1,15 @@
 from flask import Flask, render_template
 import random
-from python_hardware_files.improved_hw_test import run_hardware_cycle
-from shuffling import shuffle
 import time
 import RPi.GPIO as GPIO
+from shuffling import shuffle
+from python_hardware_files.improved_hw_test import run_hardware_cycle
+
+
+# TODO: move moters slower
+# TODO: Match side with taped side
+# TODO: Switch supports
+# TODO: make total number of rotations less TODO Maybe??
 
 # , request
 app = Flask(__name__)
