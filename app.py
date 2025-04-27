@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 import random
-from python_hardware_files.improved_hw_test import run_hardware_cycle, rotate_left_servo, rotate_right_servo
+from python_hardware_files.improved_hw_test import run_hardware_cycle
+from shuffling import shuffle
 import time
 import RPi.GPIO as GPIO
 
