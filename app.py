@@ -36,21 +36,15 @@ def home():
 
 @app.route("/shuffle", methods=["GET"])
 def run_shuffle():
-    # Simulate a single riffle shuffle using the motors
+    total_cards = 52
+    left_deck = list(range(1, total_cards // 2 + 1))  # Left deck (26 cards)
+    right_deck = list(range(total_cards // 2 + 1, total_cards + 1))  # Right deck (26 cards)
 
-    for _ in range(10):  # Do 10 "card chunk" movements
-        side = random.choice(['left', 'right'])
+    # Shuffle the deck (using shuffle from shuffling.py)
+    shuffled_deck = shuffle(left_deck, right_deck)
 
-        if side == 'left':
-            rotate_left_servo()
-        else:
-            rotate_right_servo()
-        
-        # Short pause between each movement
-        time.sleep(0.5)
-
-    return "Physical shuffle complete!"
-
+    # After shuffling, you can render a shuffled deck view
+    return render_template("shuffled.html", deck=shuffled_deck)
 
 
 @app.route("/run_hardware", methods=["GET"])
