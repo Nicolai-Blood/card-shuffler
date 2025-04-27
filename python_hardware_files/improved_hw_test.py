@@ -180,3 +180,24 @@ def run_hardware_cycle(repetitions=3):
         servo2.stop()
         GPIO.cleanup()
         print("Resources released")
+
+def rotate_left_servo():
+    """Rotate only the left servo (servo 1)"""
+    print("Rotating left servo")
+    servo1.ChangeDutyCycle(rotation_speed)
+    time.sleep(rotation_time)
+    servo1.ChangeDutyCycle(7.5)
+    time.sleep(0.1)
+    servo1.ChangeDutyCycle(0)
+    print("Left servo stopped")
+
+def rotate_right_servo():
+    """Rotate only the right servo (servo 2)"""
+    print("Rotating right servo")
+    servo2.ChangeDutyCycle(rotation_speed)
+    time.sleep(rotation_time)
+    servo2.ChangeDutyCycle(7.5)
+    time.sleep(0.1)
+    servo2.ChangeDutyCycle(0)
+    print("Right servo stopped")
+
