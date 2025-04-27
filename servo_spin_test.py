@@ -7,7 +7,7 @@ GPIO.setmode(GPIO.BCM)
 GPIO.setwarnings(False)
 
 # Servo pin (BCM numbering)
-servo_pin = 2  # GPIO pin 3
+servo_pin = 19  # GPIO pin 3
 
 # Set up servo pin
 GPIO.setup(servo_pin, GPIO.OUT)

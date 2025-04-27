@@ -15,8 +15,8 @@ GPIO.setmode(GPIO.BCM)
 GPIO.setwarnings(False)
 
 # servo pins (BCM numbering layout)
-servo_pin1 = 16  # First servo
-servo_pin2 = 19  # Second servo
+servo_pin1 = 19  # First servo
+servo_pin2 = 16  # Second servo
 
 # Define camera selection pins (convert from BOARD to BCM) TODO:             # BOARD pin 7 → BCM pin 4
                                                                              # BOARD pin 11 → BCM pin 17
