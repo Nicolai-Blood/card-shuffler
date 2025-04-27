@@ -1,6 +1,6 @@
 from flask import Flask, render_template
-from shuffling import shuffle
-from python_hardware_files.improved_hw_test import run_hardware_cycle
+import random
+from python_hardware_files.improved_hw_test import run_hardware_cycle, rotate_left_servo, rotate_right_servo
 import time
 import RPi.GPIO as GPIO
 
@@ -94,15 +94,24 @@ def home():
     return render_template("index.html")
 
 
+
 @app.route("/shuffle", methods=["GET"])
 def run_shuffle():
-    # Fake decks of 26 cards each for testing
-    left_deck = [f"L{i}" for i in range(26)]
-    right_deck = [f"R{i}" for i in range(26)]
+    # Simulate a single riffle shuffle using the motors
 
-    shuffled_deck = shuffle(left_deck, right_deck)
+    for _ in range(10):  # Do 10 "card chunk" movements
+        side = random.choice(['left', 'right'])
 
-    return render_template("shuffled.html", deck=shuffled_deck)
+        if side == 'left':
+            rotate_left_servo()
+        else:
+            rotate_right_servo()
+        
+        # Short pause between each movement
+        time.sleep(0.5)
+
+    return "Physical shuffle complete!"
+
 
 
 @app.route("/run_hardware", methods=["GET"])
