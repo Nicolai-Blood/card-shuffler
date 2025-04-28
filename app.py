@@ -5,7 +5,7 @@ import RPi.GPIO as GPIO
 from shuffling import shuffle
 from python_hardware_files.improved_hw_test import run_hardware_cycle
 
-
+# TODO: CLEAN UP files!!!
 # TODO: move moters slower
 # TODO: Match side with taped side
 # TODO: Switch supports
