@@ -32,8 +32,8 @@ servo1.start(0)
 servo2.start(0)
 
 # Configuration parameters
-rotation_speed = 8.5    # PWM (servo motor) duty cycle for rotation (slightly reduced for safer operation)
-rotation_time = 1.0   # Time in seconds for one rotation (moderate duration)
+rotation_speed = 8    # PWM (servo motor) duty cycle for rotation (slightly reduced for safer operation)
+rotation_time = 0.75   # Time in seconds for one rotation (moderate duration)
 pause_time = 0.2      # Time to pause between actions (reduced for speed)
 repetitions = 3       # Number of times to repeat the cycle
 camera_init_ms = 45   # Camera initialization delay in milliseconds based on speed tests
@@ -66,7 +66,7 @@ def rotate_servo(servo_num):
 
     
 
-def rotate_left_servo(spin_time=1.0, sleep_time=0.35):
+def rotate_left_servo(spin_time=rotation_time, sleep_time=0.35):
     """Rotate only the left servo (servo 1)"""
     print(f"Rotating left servo for {spin_time} seconds")
     servo1.ChangeDutyCycle(rotation_speed)
@@ -77,7 +77,7 @@ def rotate_left_servo(spin_time=1.0, sleep_time=0.35):
     print("Left servo stopped")
     time.sleep(sleep_time)  # Add sleep time at the end
 
-def rotate_right_servo(spin_time=1.0, sleep_time=0.35):
+def rotate_right_servo(spin_time=rotation_time, sleep_time=0.35):
     """Rotate only the right servo (servo 2)"""
     print(f"Rotating right servo for {spin_time} seconds")
     servo1.ChangeDutyCycle(rotation_speed)

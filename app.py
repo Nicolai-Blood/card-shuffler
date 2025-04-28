@@ -3,13 +3,15 @@ import random
 import time
 import RPi.GPIO as GPIO
 from shuffling import shuffle
-from python_hardware_files.improved_hw_test import run_hardware_cycle
+# from python_hardware_files.improved_hw_test import run_hardware_cycle
 
-# TODO: CLEAN UP files!!!
+# Sort of done
 # TODO: move moters slower
 # TODO: Match side with taped side
-# TODO: Switch supports
+
+# TODO: !!!!!
 # TODO: make total number of rotations less TODO Maybe??
+# TODO: !!!!!
 
 # , request
 app = Flask(__name__)
