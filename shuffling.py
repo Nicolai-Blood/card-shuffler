@@ -1,6 +1,10 @@
 import random
 from python_hardware_files.improved_hw_test import rotate_left_servo, rotate_right_servo
 
+SPEED = 8.5
+SLEEP_TIME = 0.45
+SPIN_TIME = 0.6
+
 def shuffle(left_deck, right_deck):
     shuffled_deck = []
     

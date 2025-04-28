@@ -26,7 +26,7 @@ servo2.start(0)
 # Configuration parameters
 rotation_speed = 9  # PWM duty cycle for rotation
 rotation_time = 1.0  # Time in seconds for one movement
-pause_time = 0.2  # Time to pause between movements
+pause_time = 0.35  # Time to pause between movements
 
 # Threading control
 shuffle_thread = None
