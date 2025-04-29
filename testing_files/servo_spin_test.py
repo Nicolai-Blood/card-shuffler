@@ -7,7 +7,7 @@ GPIO.setmode(GPIO.BCM)
 GPIO.setwarnings(False)
 
 # Servo pin (BCM numbering)
-servo_pin = 19  # GPIO pin 3
+servo_pin = 16  # GPIO pin 3
 
 # Set up servo pin
 GPIO.setup(servo_pin, GPIO.OUT)
@@ -19,10 +19,10 @@ servo = GPIO.PWM(servo_pin, 50)
 servo.start(0)
 
 # Configuration parameters
-rotation_speed = 9    # PWM duty cycle for rotation
+rotation_speed = 8.5    # PWM duty cycle for rotation
 rotation_time = 0.7   # Time in seconds for one rotation
 pause_time = 0.5      # Time to pause between rotations
-repetitions = 2       # Number of rotations to perform
+repetitions = 3       # Number of rotations to perform
 
 def rotate_servo():
     """Perform a full rotation of the servo"""
