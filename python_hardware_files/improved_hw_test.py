@@ -89,13 +89,14 @@ def rotate_left_servo(spin_time=1.0, sleep_time=0.35):
     servo1.ChangeDutyCycle(7.5)
     time.sleep(0.2)  # Give it time to center
     
-    # Move forward (value > 7.5 for consistent forward direction)
-    servo1.ChangeDutyCycle(9.5)  # More definitive forward value
+    # Move forward
+    servo1.ChangeDutyCycle(10)  # Use the same value as alternate_spin.py
     time.sleep(spin_time)
     
-    # Return to neutral and KEEP IT THERE
+    # Return to neutral and then turn off (exactly like alternate_spin.py)
     servo1.ChangeDutyCycle(7.5)  
-    time.sleep(sleep_time)
+    time.sleep(0.1)  # Short pause at neutral (like alternate_spin.py)
+    servo1.ChangeDutyCycle(0)   # Turn off signal (like alternate_spin.py)
     
     print("Left servo stopped")
     
@@ -107,13 +108,14 @@ def rotate_right_servo(spin_time=1.0, sleep_time=0.35):
     servo2.ChangeDutyCycle(7.5)
     time.sleep(0.2)  # Give it time to center
     
-    # Move forward (value > 7.5 for consistent forward direction)
-    servo2.ChangeDutyCycle(9.5)  # More definitive forward value
+    # Move forward
+    servo2.ChangeDutyCycle(10)  # Use the same value as alternate_spin.py
     time.sleep(spin_time)
     
-    # Return to neutral and KEEP IT THERE
+    # Return to neutral and then turn off (exactly like alternate_spin.py)
     servo2.ChangeDutyCycle(7.5)  
-    time.sleep(sleep_time)
+    time.sleep(0.1)  # Short pause at neutral (like alternate_spin.py)
+    servo2.ChangeDutyCycle(0)   # Turn off signal (like alternate_spin.py)
     
     print("Right servo stopped")
 
