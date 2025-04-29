@@ -8,6 +8,10 @@ SPIN_TIME = 0.6
 
 
 def shuffle(left_deck, right_deck):
+    
+    from python_hardware_files.improved_hw_test import initialize_servos
+    initialize_servos()
+    
     shuffled_deck = []
     
     while left_deck or right_deck:
