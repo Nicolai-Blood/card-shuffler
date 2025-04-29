@@ -38,10 +38,10 @@ def run_shuffle():
     return render_template("shuffled.html", deck=shuffled_deck)
 
 
-@app.route("/run_hardware", methods=["GET"])
-def hardware():
-    run_hardware_cycle()  # Run the hardware cycle
-    return "Hardware cycle complete!"
+# @app.route("/run_hardware", methods=["GET"])
+# def hardware():
+#     run_hardware_cycle()  # Run the hardware cycle
+#     return "Hardware cycle complete!"
 
 
 if __name__ == "__main__":
