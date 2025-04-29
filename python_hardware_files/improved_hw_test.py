@@ -45,26 +45,41 @@ def rotate_servo(servo_num):
     if servo_num == 1:
         print(f"Rotating servo 1")
         servo1.ChangeDutyCycle(rotation_speed)
-        time.sleep(rotation_time)
+        time.sleep(pause_time)
         
         # return to initial
         servo1.ChangeDutyCycle(7.5)
-        time.sleep(0.1)  # Can be made longer to make the cycle less rapid
+        time.sleep(pause_time)  # Can be made longer to make the cycle less rapid
         servo1.ChangeDutyCycle(0)
         print("Servo 1 stopped")
     
     elif servo_num == 2:
         print(f"Rotating servo 2")
         servo2.ChangeDutyCycle(rotation_speed)
-        time.sleep(rotation_time)
+        time.sleep(pause_time)
         
         # Return to initial position
         servo2.ChangeDutyCycle(7.5)
-        time.sleep(0.1)  # same goes as above
+        time.sleep(pause_time)  # same goes as above
         servo2.ChangeDutyCycle(0)
         print("Servo 2 stopped")
 
+def initialize_servos():
+    """Initialize servos to neutral position"""
+    print("Initializing servos to neutral position...")
     
+    # First stop any current movement
+    servo1.ChangeDutyCycle(0)
+    servo2.ChangeDutyCycle(0)
+    time.sleep(0.1)
+    
+    # Set to neutral position
+    servo1.ChangeDutyCycle(7.5)
+    servo2.ChangeDutyCycle(7.5)
+    time.sleep(0.5)  # Give servos time to reach position
+    
+    # Leave at neutral rather than turning off
+    print("Servos initialized")   
 
 def rotate_left_servo(spin_time=1.0, sleep_time=0.35):
     """Rotate only the left servo (servo 1)"""
