@@ -69,22 +69,35 @@ def rotate_servo(servo_num):
 def rotate_left_servo(spin_time=1.0, sleep_time=0.35):
     """Rotate only the left servo (servo 1)"""
     print(f"Rotating left servo for {spin_time} seconds")
-    servo1.ChangeDutyCycle(rotation_speed)
-    time.sleep(spin_time) 
+    
+    # Start with a proper neutral position
     servo1.ChangeDutyCycle(7.5)
+    time.sleep(0.2)  # Give it time to center
+    
+    # Move forward (value > 7.5 for consistent forward direction)
+    servo1.ChangeDutyCycle(9.5)  # More definitive forward value
+    time.sleep(spin_time)
+    
+    # Return to neutral and KEEP IT THERE
+    servo1.ChangeDutyCycle(7.5)  
     time.sleep(sleep_time)
-    servo1.ChangeDutyCycle(0)
+    
     print("Left servo stopped")
-    time.sleep(sleep_time)  
-
+    
 def rotate_right_servo(spin_time=1.0, sleep_time=0.35):
     """Rotate only the right servo (servo 2)"""
     print(f"Rotating right servo for {spin_time} seconds")
-    servo2.ChangeDutyCycle(rotation_speed)  
+    
+    # Start with a proper neutral position
+    servo2.ChangeDutyCycle(7.5)
+    time.sleep(0.2)  # Give it time to center
+    
+    # Move forward (value > 7.5 for consistent forward direction)
+    servo2.ChangeDutyCycle(9.5)  # More definitive forward value
     time.sleep(spin_time)
+    
+    # Return to neutral and KEEP IT THERE
     servo2.ChangeDutyCycle(7.5)  
     time.sleep(sleep_time)
-    servo2.ChangeDutyCycle(0)  
-    print("Right servo stopped")  
-    time.sleep(sleep_time)
-
+    
+    print("Right servo stopped")
