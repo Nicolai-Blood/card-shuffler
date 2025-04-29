@@ -22,7 +22,7 @@ servo.start(0)
 rotation_speed = 8.5    # PWM duty cycle for rotation
 rotation_time = 0.7   # Time in seconds for one rotation
 pause_time = 0.5      # Time to pause between rotations
-repetitions = 3       # Number of rotations to perform
+repetitions = 26       # Number of rotations to perform
 
 def rotate_servo():
     """Perform a full rotation of the servo"""

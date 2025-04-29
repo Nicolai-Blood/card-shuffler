@@ -46,6 +46,6 @@ def run_shuffle():
 
 if __name__ == "__main__":
     try:
-        app.run(host="0.0.0.0", debug=True)
+        app.run(host="0.0.0.0", debug=False)
     finally:
         GPIO.cleanup()
