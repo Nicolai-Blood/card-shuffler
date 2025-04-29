@@ -1,7 +1,7 @@
 import random
 from python_hardware_files.improved_hw_test import rotate_left_servo, rotate_right_servo
 
-SPEED = 8.5
+SPEED = 9
 SLEEP_TIME = 0.45
 SPIN_TIME = 0.6
 
