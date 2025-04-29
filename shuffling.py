@@ -9,7 +9,7 @@ SPIN_TIME = 0.6
 
 def shuffle(left_deck, right_deck):
     
-    from python_hardware_files.improved_hw_test import initialize_servos
+    from python_hardware_files.improved_hw_test import initialize_servos, stop_servos
     initialize_servos()
     
     shuffled_deck = []
@@ -34,6 +34,8 @@ def shuffle(left_deck, right_deck):
             
             # Pass the constants to the function
             rotate_right_servo(SPIN_TIME, SLEEP_TIME)
+            
+    stop_servos()
 
     return shuffled_deck
 

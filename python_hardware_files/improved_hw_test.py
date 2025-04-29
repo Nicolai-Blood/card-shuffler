@@ -12,8 +12,8 @@ GPIO.setmode(GPIO.BCM)
 GPIO.setwarnings(False)
 
 # servo pins (BCM numbering layout)
-servo_pin1 = 16  # First servo
-servo_pin2 = 19  # Second servo
+servo_pin1 = 19  # First servo
+servo_pin2 = 16  # Second servo
 
 
 # Set up servo pins
@@ -32,7 +32,7 @@ servo1.start(0)
 servo2.start(0)
 
 # Configuration parameters
-rotation_speed = 9    # PWM (servo motor) duty cycle for rotation (slightly reduced for safer operation)
+rotation_speed = 10    # PWM (servo motor) duty cycle for rotation (slightly reduced for safer operation)
 rotation_time = 0.75   # Time in seconds for one rotation (moderate duration)
 pause_time = 0.4      # Time to pause between actions (reduced for speed)
 repetitions = 3       # Number of times to repeat the cycle
@@ -116,3 +116,17 @@ def rotate_right_servo(spin_time=1.0, sleep_time=0.35):
     time.sleep(sleep_time)
     
     print("Right servo stopped")
+
+
+def stop_servos():
+    """Stop both servos completely"""
+    print("Stopping servos...")
+    # First, return to neutral
+    servo1.ChangeDutyCycle(7.5)
+    servo2.ChangeDutyCycle(7.5)
+    time.sleep(0.2)
+    
+    # Then turn off PWM signals
+    servo1.ChangeDutyCycle(0)
+    servo2.ChangeDutyCycle(0)
+    print("Servos stopped")
