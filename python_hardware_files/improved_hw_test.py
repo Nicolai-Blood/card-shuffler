@@ -34,7 +34,7 @@ servo2.start(0)
 # Configuration parameters
 rotation_speed = 9    # PWM (servo motor) duty cycle for rotation (slightly reduced for safer operation)
 rotation_time = 0.75   # Time in seconds for one rotation (moderate duration)
-pause_time = 0.2      # Time to pause between actions (reduced for speed)
+pause_time = 0.4      # Time to pause between actions (reduced for speed)
 repetitions = 3       # Number of times to repeat the cycle
 camera_init_ms = 45   # Camera initialization delay in milliseconds based on speed tests
 
