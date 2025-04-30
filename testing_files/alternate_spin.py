@@ -24,11 +24,10 @@ left_servo.start(0)
 right_servo.start(0)
 
 # Configuration parameters
-ROTATION_SPEED = 10       # PWM duty cycle for rotation (values: 2.5 to 12.5)
-ROTATION_TIME = 0.25      # Time in seconds for one rotation
-PAUSE_TIME = 0.1          # Time to pause between rotations
-NUM_SHUFFLES = 20         # Number of card shuffling actions to perform
-RANDOM_SHUFFLING = True   # Use random pattern instead of strictly alternating
+ROTATION_SPEED = 11       # PWM duty cycle for rotation (values: 2.5 to 12.5)
+ROTATION_TIME = 0.6      # Time in seconds for one rotation (increased from 0.25)
+PAUSE_TIME = 1.2          # Time to pause between rotations
+NUM_SHUFFLES = 22         # Number of card shuffling actions to perform
 
 def rotate_left_servo():
     """Rotate the left servo to push a card"""
@@ -60,18 +59,11 @@ def shuffle_cards():
         for i in range(NUM_SHUFFLES):
             print(f"Shuffle action {i+1} of {NUM_SHUFFLES}")
             
-            # Determine which servo to use (random or alternating)
-            if RANDOM_SHUFFLING:
-                if random.random() < 0.5:
-                    rotate_left_servo()
-                else:
-                    rotate_right_servo()
+            # Always use alternating pattern
+            if i % 2 == 0:
+                rotate_left_servo()
             else:
-                # Simple alternating pattern
-                if i % 2 == 0:
-                    rotate_left_servo()
-                else:
-                    rotate_right_servo()
+                rotate_right_servo()
             
             # Pause between actions
             time.sleep(PAUSE_TIME)
@@ -89,8 +81,5 @@ def shuffle_cards():
         print("Resources released")
 
 if __name__ == "__main__":
-    # Seed the random number generator for more unpredictable shuffling
-    random.seed()
-    
     # Start the shuffling process
     shuffle_cards()

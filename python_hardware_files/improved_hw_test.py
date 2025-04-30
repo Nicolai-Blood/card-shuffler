@@ -75,6 +75,7 @@ def initialize_servos():
     
     # Set to neutral position
     servo1.ChangeDutyCycle(7.5)
+    time.sleep(0.5)
     servo2.ChangeDutyCycle(7.5)
     time.sleep(0.5)  # Give servos time to reach position
     
