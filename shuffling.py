@@ -1,5 +1,5 @@
 import random
-from hardware_files.improved_hw import rotate_left_servo, rotate_right_servo
+from hardware_files.improved_hw import rotate_left_servo, rotate_right_servo, stop_servos
 
 SPEED = 10
 SLEEP_TIME = 0.45
@@ -9,8 +9,7 @@ SPIN_TIME = 0.6
 
 def shuffle(left_deck, right_deck):
     
-    from hardware_files.improved_hw import initialize_servos, stop_servos
-    initialize_servos()
+    
     
     shuffled_deck = []
     
