@@ -25,6 +25,7 @@ def run_shuffle():
     shuffled_deck = shuffle(left_deck, right_deck)
 
     # After shuffle return success message
+    
     return {"status": "success", "message": "Cards shuffled successfully"}
 
 
