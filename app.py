@@ -26,8 +26,8 @@ def run_shuffle():
     # Shuffle the deck (using shuffle from shuffling.py)
     shuffled_deck = shuffle(left_deck, right_deck)
 
-    # After shuffling, you can render a shuffled deck view
-    return render_template("shuffled.html", deck=shuffled_deck)
+    # After shuffle return success message
+    return {"status": "success", "message": "Cards shuffled successfully"}
 
 
 # @app.route("/run_hardware", methods=["GET"])
