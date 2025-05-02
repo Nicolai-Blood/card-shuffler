@@ -1,7 +1,6 @@
-#!/usr/bin/env python3
 import RPi.GPIO as GPIO
 import time
-import random
+
 
 # Set BCM mode for GPIO
 GPIO.setmode(GPIO.BCM)
@@ -80,6 +79,5 @@ def shuffle_cards():
         GPIO.cleanup()
         print("Resources released")
 
-if __name__ == "__main__":
-    # Start the shuffling process
-    shuffle_cards()
+
+shuffle_cards()

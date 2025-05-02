@@ -2,17 +2,12 @@ from flask import Flask, render_template
 import RPi.GPIO as GPIO
 from shuffling import shuffle
 
-
-
 app = Flask(__name__)
-
-
 
 
 @app.route("/", methods=["GET"])
 def home():
     return render_template("index.html")
-
 
 
 @app.route("/shuffle", methods=["GET"])
@@ -25,7 +20,7 @@ def run_shuffle():
     shuffled_deck = shuffle(left_deck, right_deck)
 
     # After shuffle return success message
-    
+
     return {"status": "success", "message": "Cards shuffled successfully"}
 
 
