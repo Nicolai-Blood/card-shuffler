@@ -1,9 +1,7 @@
-#!/usr/bin/env python3 
-# TODO: above can probably go
 import RPi.GPIO as GPIO
 import time
 import os
-# import sys
+
 
 
 
@@ -23,7 +21,7 @@ GPIO.setup(servo_pin2, GPIO.OUT)
 
 
 # Create PWM instances for servos
-# 50 is frequency of servos or something like that
+# 50 is frequency of most hobby servos 
 servo1 = GPIO.PWM(servo_pin1, 50)  
 servo2 = GPIO.PWM(servo_pin2, 50)  
 
@@ -36,7 +34,7 @@ rotation_speed = 10    # PWM (servo motor) duty cycle for rotation (slightly red
 rotation_time = 0.75   # Time in seconds for one rotation (moderate duration)
 pause_time = 0.4      # Time to pause between actions (reduced for speed)
 repetitions = 3       # Number of times to repeat the cycle
-camera_init_ms = 45   # Camera initialization delay in milliseconds based on speed tests
+camera_init_time_ms = 45   # Camera initialization delay in milliseconds based on speed tests
 
 
 
@@ -123,13 +121,6 @@ def rotate_right_servo(spin_time=1.0, sleep_time=0.35):
 
 def stop_servos():
     """Stop both servos completely"""
-    print("Stopping servos...")
-    # First, return to neutral
-    servo1.ChangeDutyCycle(7.5)
-    servo2.ChangeDutyCycle(7.5)
-    time.sleep(0.2)
-    
-    # Then turn off PWM signals
+    # turn off PWM signals
     servo1.ChangeDutyCycle(0)
     servo2.ChangeDutyCycle(0)
-    print("Servos stopped")

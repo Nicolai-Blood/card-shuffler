@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import RPi.GPIO as GPIO
 import time
 
@@ -12,7 +11,7 @@ servo_pin = 16  # GPIO pin 3
 # Set up servo pin
 GPIO.setup(servo_pin, GPIO.OUT)
 
-# Create PWM instance for servo (50Hz frequency - standard for servos)
+# Create PWM instance for servo (50Hz frequency)
 servo = GPIO.PWM(servo_pin, 50)  
 
 # Start PWM at 0 (no movement)
