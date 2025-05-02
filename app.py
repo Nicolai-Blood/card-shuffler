@@ -1,6 +1,4 @@
 from flask import Flask, render_template
-import random
-import time
 import RPi.GPIO as GPIO
 from shuffling import shuffle
 
@@ -30,10 +28,8 @@ def run_shuffle():
     return render_template("shuffled.html", deck=shuffled_deck)
 
 
-# @app.route("/run_hardware", methods=["GET"])
-# def hardware():
-#     run_hardware_cycle()  # Run the hardware cycle
-#     return "Hardware cycle complete!"
+# @app.route("/continous_shuffle", methods=["GET"])
+# def continous_shuffle()
 
 
 if __name__ == "__main__":
