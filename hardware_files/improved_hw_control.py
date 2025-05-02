@@ -41,30 +41,30 @@ camera_init_time_ms = 45   # Camera initialization delay in milliseconds based o
 def rotate_servo(servo_num):
     """Rotate the specified servo"""
     if servo_num == 1:
-        print(f"Rotating servo 1")
+        
         servo1.ChangeDutyCycle(rotation_speed)
         time.sleep(pause_time)
         
-        # return to initial
+        # return to neutral
         servo1.ChangeDutyCycle(7.5)
         time.sleep(pause_time)  # Can be made longer to make the cycle less rapid
         servo1.ChangeDutyCycle(0)
-        print("Servo 1 stopped")
+        
     
     elif servo_num == 2:
-        print(f"Rotating servo 2")
+        
         servo2.ChangeDutyCycle(rotation_speed)
         time.sleep(pause_time)
         
-        # Return to initial position
+        # Return to neutral
         servo2.ChangeDutyCycle(7.5)
         time.sleep(pause_time)  # same goes as above
         servo2.ChangeDutyCycle(0)
-        print("Servo 2 stopped")
+        
 
 def initialize_servos():
     """Initialize servos to neutral position"""
-    print("Initializing servos to neutral position...")
+    
     
     # First stop any current movement
     servo1.ChangeDutyCycle(0)
@@ -82,41 +82,41 @@ def initialize_servos():
 
 def rotate_left_servo(spin_time=1.0, sleep_time=0.35):
     """Rotate only the left servo (servo 1)"""
-    print(f"Rotating left servo for {spin_time} seconds")
+    
     
     # Start with a proper neutral position
     servo1.ChangeDutyCycle(7.5)
     time.sleep(0.2)  # Give it time to center
     
     # Move forward
-    servo1.ChangeDutyCycle(10)  # Use the same value as alternate_spin.py
+    servo1.ChangeDutyCycle(rotation_speed)  
     time.sleep(spin_time)
     
-    # Return to neutral and then turn off (exactly like alternate_spin.py)
+    
     servo1.ChangeDutyCycle(7.5)  
-    time.sleep(0.1)  # Short pause at neutral (like alternate_spin.py)
-    servo1.ChangeDutyCycle(0)   # Turn off signal (like alternate_spin.py)
+    time.sleep(0.25)  #
+    servo1.ChangeDutyCycle(0)   
     
     print("Left servo stopped")
     
 def rotate_right_servo(spin_time=1.0, sleep_time=0.35):
     """Rotate only the right servo (servo 2)"""
-    print(f"Rotating right servo for {spin_time} seconds")
+   
     
     # Start with a proper neutral position
     servo2.ChangeDutyCycle(7.5)
     time.sleep(0.2)  # Give it time to center
     
     # Move forward
-    servo2.ChangeDutyCycle(10)  # Use the same value as alternate_spin.py
+    servo2.ChangeDutyCycle(rotation_speed) 
     time.sleep(spin_time)
     
-    # Return to neutral and then turn off (exactly like alternate_spin.py)
+   
     servo2.ChangeDutyCycle(7.5)  
-    time.sleep(0.1)  # Short pause at neutral (like alternate_spin.py)
-    servo2.ChangeDutyCycle(0)   # Turn off signal (like alternate_spin.py)
+    time.sleep(0.25)  
+    servo2.ChangeDutyCycle(0)   #
     
-    print("Right servo stopped")
+   
 
 
 def stop_servos():

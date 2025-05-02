@@ -1,5 +1,5 @@
 import random
-from hardware_files.improved_hw import rotate_left_servo, rotate_right_servo, stop_servos
+from hardware_files.improved_hw_control import rotate_left_servo, rotate_right_servo, stop_servos
 
 SPEED = 10
 SLEEP_TIME = 0.45
